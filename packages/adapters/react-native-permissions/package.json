@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/iris-react-native-permissions",
+  "version": "0.1.0",
+  "description": "react-native-permissions adapter for Iris: all fourteen kinds over one SDK that you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/iris.git",
+    "directory": "packages/adapters/react-native-permissions"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/iris/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/iris",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/iris": ">=0.1.0 <0.2",
+    "react-native-permissions": ">=5.7.1 <6"
+  },
+  "peerDependenciesMeta": {
+    "react-native-permissions": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/iris": "workspace:*"
+  },
+  "keywords": [
+    "permissions",
+    "react-native",
+    "react-native-permissions",
+    "typescript",
+    "iris",
+    "adapter"
+  ]
+}
