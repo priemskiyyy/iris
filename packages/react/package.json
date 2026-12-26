@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/iris-react",
+  "version": "0.1.0",
+  "description": "React hooks for Iris: a permission as a typed union, on phones and on the web.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/iris.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/iris/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/iris",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/iris": ">=0.1.0 <0.2",
+    "react": ">=19.2.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/iris": "workspace:*",
+    "@priemskiyyy/iris-browser": "workspace:*",
+    "@priemskiyyy/iris-expo": "workspace:*",
+    "@priemskiyyy/iris-react-native-permissions": "workspace:*",
+    "react": "19.3.0"
+  },
+  "keywords": [
+    "permissions",
+    "react",
+    "react-native",
+    "hooks",
+    "typescript",
+    "iris"
+  ]
+}
