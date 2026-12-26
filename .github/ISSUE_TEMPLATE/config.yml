@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/priemskiyyy/iris/blob/main/docs/troubleshooting.md
+    about: What to look at when a permission is not what you expect.

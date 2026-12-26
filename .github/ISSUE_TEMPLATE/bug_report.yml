@@ -1,0 +1,31 @@
+name: Bug report
+description: Iris says something that is not so, or does something wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: What Iris said, what was really so, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: explain
+    attributes:
+      label: What does explain say?
+      description: The text of `explain(iris, kind)` from `@priemskiyyy/iris-devtools`, or `iris.diagnostics.get()`. It holds no personal data.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where?
+      description: The adapter, the versions of Iris, of the SDK and of React Native or the browser, the phone and its version. Say whether it was a real device.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we see it?
+      description: The steps, or a small repository.
