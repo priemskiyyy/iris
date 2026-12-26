@@ -1,0 +1,54 @@
+{
+  "name": "@priemskiyyy/iris-browser",
+  "version": "0.1.0",
+  "description": "Browser adapter for Iris: camera, microphone and location, with what the Permissions API admits and what it hides.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/iris.git",
+    "directory": "packages/adapters/browser"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/iris/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/iris",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/iris": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/iris": "workspace:*"
+  },
+  "keywords": [
+    "permissions",
+    "browser",
+    "permissions-api",
+    "getusermedia",
+    "geolocation",
+    "typescript",
+    "iris",
+    "adapter"
+  ]
+}
