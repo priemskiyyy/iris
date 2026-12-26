@@ -1,0 +1,85 @@
+{
+  "name": "@priemskiyyy/iris-devtools",
+  "version": "0.1.0",
+  "description": "Devtools for Iris: every state of a permission on your phone without deleting the app, why it says what it says, and all states of a screen on one page.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/iris.git",
+    "directory": "packages/devtools"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/iris/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/iris",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native.d.ts",
+      "import": "./dist/react-native.js",
+      "default": "./dist/react-native.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/iris": ">=0.1.0 <0.2",
+    "@priemskiyyy/iris-react": ">=0.1.0 <0.2",
+    "react": ">=19.2.0 <20",
+    "react-native": ">=0.83"
+  },
+  "devDependencies": {
+    "@priemskiyyy/iris": "workspace:*",
+    "@priemskiyyy/iris-browser": "workspace:*",
+    "@priemskiyyy/iris-react": "workspace:*",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-web": "0.22.0"
+  },
+  "keywords": [
+    "permissions",
+    "devtools",
+    "react",
+    "react-native",
+    "testing",
+    "typescript",
+    "iris",
+    "tanstack-intent"
+  ],
+  "peerDependenciesMeta": {
+    "@priemskiyyy/iris-react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  }
+}
