@@ -1,0 +1,91 @@
+{
+  "name": "@priemskiyyy/iris-expo",
+  "version": "0.1.0",
+  "description": "Expo adapter for Iris, over the Expo modules you pass in, and a config plugin that writes the native lines.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/iris.git",
+    "directory": "packages/adapters/expo"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/iris/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/iris",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js",
+      "default": "./dist/plugin.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/iris": ">=0.1.0 <0.2",
+    "expo-audio": ">=58.0.0 <59",
+    "expo-calendar": ">=58.0.0 <59",
+    "expo-camera": ">=58.0.0 <59",
+    "expo-contacts": ">=58.0.0 <59",
+    "expo-location": ">=58.0.0 <59",
+    "expo-media-library": ">=58.0.0 <59",
+    "expo-sensors": ">=58.0.0 <59",
+    "expo-tracking-transparency": ">=58.0.0 <59"
+  },
+  "peerDependenciesMeta": {
+    "expo-audio": {
+      "optional": true
+    },
+    "expo-calendar": {
+      "optional": true
+    },
+    "expo-camera": {
+      "optional": true
+    },
+    "expo-contacts": {
+      "optional": true
+    },
+    "expo-location": {
+      "optional": true
+    },
+    "expo-media-library": {
+      "optional": true
+    },
+    "expo-sensors": {
+      "optional": true
+    },
+    "expo-tracking-transparency": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/iris": "workspace:*"
+  },
+  "keywords": [
+    "permissions",
+    "expo",
+    "react-native",
+    "typescript",
+    "iris",
+    "adapter"
+  ]
+}
