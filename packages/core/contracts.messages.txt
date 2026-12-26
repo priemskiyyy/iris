@@ -1,0 +1,120 @@
+src/contracts/adapters.contracts.ts
+  health is declared, and nobody added it
+    TS2375 Type 'Adapter<Kind, Sdk>' is not assignable to type 'Adapter<"health", Sdk>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'health' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<An ... }' but required in type '{ health: { read: () => Promise<Answer<"health">>; ask: () => Promise<Answer<"health">>; }; }'.
+  a source also has to ask
+    TS2741 Property 'ask' is missing in type '{ read: () => Promise<{ status: "granted"; }>; }' but required in type '{ read: () => Promise<Answer<"health">>; ask: () => Promise<Answer<"health">>; }'.
+  only photos, contacts and location can be granted in part, so no screen would answer this
+    TS2322 Type '() => Promise<{ status: "limited"; }>' is not assignable to type '() => Promise<Answer<"health">>'.
+      Type '"limited"' is not assignable to type '"granted" | "unavailable"'.
+  a camera is never granted in part
+    TS2322 Type '() => Promise<{ status: "limited"; }>' is not assignable to type '() => Promise<Answer<"camera">>'.
+      Type '"limited"' is not assignable to type '"granted" | "unavailable"'.
+  photos can be limited, and then somebody wants to change it
+    TS2322 Type '{ read: () => Promise<{ status: "granted"; }>; ask: () => Promise<{ status: "granted"; }>; }' is not assignable to type 'Source<"photos">'.
+      Property 'change' is missing in type '{ read: () => Promise<{ status: "granted"; }>; ask: () => Promise<{ status: "granted"; }>; }' but required in type '{ change: () => Promise<Answer<"photos">>; }'.
+  an answer that may be wrong has to say so
+    TS2322 Type 'undefined' is not assignable to type '"none" | "platform"'.
+  "askable" says whether it can be believed
+    TS2322 Type '{ status: "askable"; }' is not assignable to type 'Answer'.
+      Property 'proof' is missing in type '{ status: "askable"; }' but required in type '{ status: "askable"; proof: "none" | "platform"; }'.
+  an answer is what the platform says, and it never says "asking"
+    TS2322 Type '"asking"' is not assignable to type '"askable" | "blocked" | "granted" | "limited" | "unavailable"'.
+  a list of sources has one for every kind that it promises
+    TS2741 Property 'photos' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<An ...  camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Answer<"camera">>; }; photos: Source<"photos">; }'.
+  a camera is never granted in part, also not together with others
+    TS2322 Type '(kinds: string[]) => { kinds: string[]; ask: () => Promise<{ camera: { status: "limited"; }; }>; }' is n ... le to type '(wanted: string[]) => { kinds: string[]; ask: () => Promise<{ camera?: Answer<"camera">; }>; } | undefined'.
+      Type '"limited"' is not assignable to type '"granted" | "unavailable"'.
+  a shared prompt says which kinds it covers, so that Iris asks for the others itself
+    TS2322 Type '() => { ask: () => Promise<{ camera: { status: "granted"; }; }>; }' is not assignable to type '(wanted: string[]) => { kinds: string[]; ask: () => Promise<{ camera?: Answer<"camera">; }>; } | undefined'.
+      Property 'kinds' is missing in type '{ ask: () => Promise<{ camera: { status: "granted"; }; }>; }' but required in type '{ kinds: string[]; ask: () => Promise<{ camera?: Answer<"camera">; }>; }'.
+  either Iris or the platform makes prompts wait
+    TS2322 Type '"nobody"' is not assignable to type '"iris" | "platform"'.
+src/contracts/mock.contracts.ts
+  location is not part of this mock
+    TS2353 Object literal may only specify known properties, and 'location' does not exist in type '{ camera?: Truth<"camera">; photos?: Truth<"photos">; }'.
+  a camera is never limited, also not in a test
+    TS2322 Type '"limited"' is not assignable to type 'Truth<"camera">'.
+  a person cannot answer this
+    TS2345 Argument of type '"maybe"' is not assignable to parameter of type 'Reply<"camera" | "photos">'.
+  a prompt for the camera has no such button
+    TS2345 Argument of type '"allow a part"' is not assignable to parameter of type 'Reply<"camera">'.
+  a camera is never limited, also not in a test
+    TS2322 Type '"limited"' is not assignable to type 'Truth<"camera">'.
+  there is no such platform
+    TS2322 Type '"firefox"' is not assignable to type 'Platform'.
+  photos are declared, and this mock has none
+    TS2375 Type 'Adapter<"camera", undefined>' is not assignable to type 'Adapter<KindOf<{ camera: PermissionDefinition;  ... ndefined>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'photos' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<An ...  camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Answer<"camera">>; }; photos: Source<"photos">; }'.
+  a camera has no such state
+    TS2339 Property 'limited' does not exist on type 'States<"camera">'.
+src/contracts/setup.contracts.ts
+  a schema without names, which may lack a reason
+    TS2322 Type '{ [kind: string]: PermissionDefinition | undefined; }' is not assignable to type '{ [kind: string]: PermissionDefinition | undefined; } & PermissionSchema'.
+      Type 'undefined' is not assignable to type 'PermissionDefinition'.
+  this Iris declares no camera
+    TS2345 Argument of type 'Iris<{ location: PermissionDefinition; }, Sdk>' is not assignable to parameter of type 'Iris<Pick<{ camera: PermissionDefinition; photos: PermissionDefinition; }, "camera">, unknown>'.
+      Property 'camera' is missing in type '{ location: PermissionDefinition; }' but required in type 'Pick<{ camera: PermissionDefinition; photos: PermissionDefinition; }, "camera">'.
+  a permission says why
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'PermissionDefinition'.
+      Property 'reason' is missing in type '{}' but required in type 'PermissionDefinition'.
+  a permission is declared with an object, so that it can say more later
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'PermissionDefinition'.
+  a typo in what a permission takes
+    TS2353 Object literal may only specify known properties, and 'platfrom' does not exist in type 'PermissionDefinition'.
+  photos are declared, and this adapter has none
+    TS2375 Type 'Adapter<"camera">' is not assignable to type 'Adapter<KindOf<{ camera: PermissionDefinition; photos: Per ...  unknown>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'photos' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<An ...  camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Answer<"camera">>; }; photos: Source<"photos">; }'.
+  a typo in the name of a kind
+    TS2375 Type 'Adapter<Kind, Sdk>' is not assignable to type 'Adapter<"camra", Sdk>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'camra' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Ans ... }; }' but required in type '{ camra: { read: () => Promise<Answer<"camra">>; ask: () => Promise<Answer<"camra">>; }; }'.
+  background location needs location
+    TS2322 Type '{ backgroundLocation: PermissionDefinition; }' is not assignable to type '{ backgroundLocation: PermissionDefinition; } & { location: PermissionDefinition; } & {}'.
+      Property 'location' is missing in type '{ backgroundLocation: PermissionDefinition; }' but required in type '{ location: PermissionDefinition; }'.
+  a kind that is there only sometimes, and permission("tracking") would throw
+    TS2322 Type '{ tracking?: PermissionDefinition; camera: PermissionDefinition; }' is not assignable to type '{ tracking?: PermissionDefinition; camera: PermissionDefinition; } & {} & { tracking: PermissionDefinition; }'.
+      Property 'tracking' is optional in type '{ tracking?: PermissionDefinition; camera: PermissionDefinition; }' but required in type '{ tracking: PermissionDefinition; }'.
+  the same, with a schema for each platform
+    TS2322 Type '{ camera: PermissionDefinition; photos: PermissionDefinition; } | { camera: PermissionDefinition; }' is not assignable to type '{ camera: PermissionDefinition; photos: PermissionDefinition; } & {} & { photos: PermissionDefinition; }'.
+      Property 'photos' is missing in type '{ camera: PermissionDefinition; }' but required in type '{ camera: PermissionDefinition; photos: PermissionDefinition; }'.
+  the same, declared somewhere else
+    TS2322 Type '{ camera: PermissionDefinition; photos?: PermissionDefinition; }' is not assignable to type '{ camera: PermissionDefinition; photos?: PermissionDefinition; } & {} & { photos: PermissionDefinition; }'.
+      Property 'photos' is optional in type '{ camera: PermissionDefinition; photos?: PermissionDefinition; }' but required in type '{ photos: PermissionDefinition; }'.
+  a reason that nobody wrote down as one
+    TS2322 Type 'string' is not assignable to type 'PermissionDefinition'.
+  an Iris needs an adapter
+    TS2345 Argument of type '{ permissions: { camera: PermissionDefinition; photos: PermissionDefinition; }; }' is not assignable to parameter of type 'IrisOptions<{ camera: PermissionDefinition; photos: PermissionDefinition; }, unknown>'.
+      Property 'adapter' is missing in type '{ permissions: { camera: PermissionDefinition; photos: PermissionDefinition; }; }' but required in type 'IrisOptions<{ camera: PermissionDefinition; photos: PermissionDefinition; }, unknown>'.
+  the SDK belongs to who passed it in
+    TS2540 Cannot assign to 'native' because it is a read-only property.
+src/contracts/states.contracts.ts
+  photos can be limited, and nobody answered that
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ status: "limited"; change: () => Promise<Permission<"photos">>; }>' has no call signatures.
+  the web cannot open Settings, and nobody explained it
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ status: "blocked"; settings: { kind: "explain"; }; }>' has no call signatures.
+  nobody knows yet whether it can be asked
+    TS2339 Property 'ask' does not exist on type 'Permission<"camera">'.
+      Property 'ask' does not exist on type '{ status: "unknown"; }'.
+  a camera is never limited
+    TS2367 This comparison appears to be unintentional because the types '"askable" | "asking" | "blocked" | "granted" | "unavailable" | "unknown"' and '"limited"' have no overlap.
+  the web has no Settings to open, so both have to be answered
+    TS2339 Property 'open' does not exist on type 'Settings'.
+      Property 'open' does not exist on type '{ kind: "explain"; }'.
+  there is nothing to add when all of it is granted
+    TS2339 Property 'change' does not exist on type '{ status: "granted"; }'.
+  a group counts limited as granted, so it is never limited itself
+    TS2367 This comparison appears to be unintentional because the types '"askable" | "asking" | "blocked" | "granted" | "unavailable" | "unknown"' and '"limited"' have no overlap.
+  location is not declared
+    TS2345 Argument of type '"location"' is not assignable to parameter of type 'KindOf<{ camera: PermissionDefinition; microphone: PermissionDefinition; photos: PermissionDefinition; }>'.
+  a string may be any name, also one that is not declared
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'KindOf<{ camera: PermissionDefinition; microphone: PermissionDefinition; photos: PermissionDefinition; }>'.
+  location is not declared, so it is in no group
+    TS2345 Argument of type '"location"' is not assignable to parameter of type 'KindOf<{ camera: PermissionDefinition; microphone: PermissionDefinition; photos: PermissionDefinition; }>'.
+  a group of nothing would always be granted
+    TS2555 Expected at least 1 arguments, but got 0.
+  it is settled, so it is never still unknown
+    TS2367 This comparison appears to be unintentional because the types '"askable" | "blocked" | "granted" | "limited" | "unavailable"' and '"unknown"' have no overlap.
+  it is settled, so no prompt is open
+    TS2367 This comparison appears to be unintentional because the types '"askable" | "blocked" | "granted" | "unavailable"' and '"asking"' have no overlap.

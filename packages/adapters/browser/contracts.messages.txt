@@ -1,0 +1,7 @@
+src/browser.contracts.ts
+  a browser has a navigator
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'Browser'.
+      Property 'navigator' is missing in type '{}' but required in type 'Browser'.
+  it takes the window, not the navigator
+    TS2345 Argument of type 'Navigator' is not assignable to parameter of type 'Browser'.
+      Property 'navigator' is missing in type 'Navigator' but required in type 'Browser'.

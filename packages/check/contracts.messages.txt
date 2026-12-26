@@ -1,0 +1,8 @@
+src/checkNativeConfig.contracts.ts
+  without a file there is nothing to check, and the test would always pass
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'NativeFiles'.
+  the version of Android says nothing about an iPhone
+    TS2345 Argument of type '{ oldestAndroid: number; }' is not assignable to parameter of type 'NativeFiles'.
+      Property 'manifest' is missing in type '{ oldestAndroid: number; }' but required in type 'Android'.
+  Google Play asks about the photos and the background location, and not about this one
+    TS2322 Type '"camera"' is not assignable to type '"backgroundLocation" | "photos"'.

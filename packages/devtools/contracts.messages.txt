@@ -1,0 +1,11 @@
+src/devtools.contracts.tsx
+  a simulator is for the kinds of its adapter, so a type without them would fit none
+    TS2707 Generic type 'Simulator' requires between 1 and 2 type arguments.
+  nobody grants a part of a camera
+    TS2345 Argument of type '"limited"' is not assignable to parameter of type '"askable" | "blocked" | "granted" | "unavailable"'.
+  a prompt opens when the app asks, and not because somebody says so
+    TS2345 Argument of type '"asking"' is not assignable to parameter of type '"askable" | "blocked" | "granted" | "unavailable"'.
+  the adapter does not have this one
+    TS2345 Argument of type '"health"' is not assignable to parameter of type 'Kind'.
+  the app does not declare this one
+    TS2345 Argument of type '"photos"' is not assignable to parameter of type '"camera"'.

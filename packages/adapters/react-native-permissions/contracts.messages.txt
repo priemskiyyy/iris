@@ -1,0 +1,12 @@
+src/native.contracts.ts
+  the name alone does not say which permissions this Android knows
+    TS2322 Type 'string' is not assignable to type 'PlatformLike'.
+      Type 'string' is not assignable to type 'PlatformLike'.
+  Android counts its versions with a number
+    TS2322 Type '{ OS: "android"; Version: string; }' is not assignable to type 'PlatformLike'.
+      Type 'string' is not assignable to type 'number'.
+  not the SDK
+    TS2740 Type '{ check: (permission: Permission) => Promise<PermissionStatus>; }' is missing the following properties from type 'ReactNativePermissions': request, checkMultiple, requestMultiple, checkLocationAccuracy, and 3 more.
+  somebody has to say when the person comes back
+    TS2345 Argument of type '{ sdk: typeof Permissions; platform: PlatformType; }' is not assignable to parameter of type 'NativeOptions<typeof import("react-native-permissions/dist/typescript/module/index")>'.
+      Property 'appState' is missing in type '{ sdk: typeof Permissions; platform: PlatformType; }' but required in type 'NativeOptions<typeof import("react-native-permissions/dist/typescript/module/index")>'.

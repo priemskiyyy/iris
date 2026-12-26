@@ -1,0 +1,25 @@
+src/contracts/hooks.contracts.tsx
+  contacts are not declared
+    TS2769 No overload matches this call.
+      Argument of type '"contacts"' is not assignable to parameter of type 'RegisteredKind'.
+  a camera is never limited, so there is nothing to select
+    TS2367 This comparison appears to be unintentional because the types '"askable" | "asking" | "blocked" | "granted" | "unavailable" | "unknown"' and '"limited"' have no overlap.
+  equality compares what was selected, nothing else
+    TS2769 No overload matches this call.
+      Type 'boolean' is not assignable to type 'string'.
+  one is not several
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'GroupHandle<string>'.
+      Type 'string' is not assignable to type 'Observable<Group<string>>'.
+  contacts are not declared
+    TS2345 Argument of type '"contacts"' is not assignable to parameter of type 'RegisteredKind'.
+  nobody knows yet whether it can be asked
+    TS2339 Property 'ask' does not exist on type 'Permission<"camera">'.
+      Property 'ask' does not exist on type '{ status: "unknown"; }'.
+  the screens below read a camera, and this one has none
+    TS2322 Type 'Iris<{ location: PermissionDefinition; }, { product?: string; permissions?: { query: (descriptor: { name ... void; }; }>' is not assignable to type 'Iris<{ camera: PermissionDefinition; photos: PermissionDefinition; }, unknown>'.
+      Type '{ location: PermissionDefinition; }' is missing the following properties from type '{ camera: PermissionDefinition; photos: PermissionDefinition; }': camera, photos
+  a component around the provider asks for the same
+    TS2322 Type 'Iris<{ location: PermissionDefinition; }, { product?: string; permissions?: { query: (descriptor: { name ... void; }; }>' is not assignable to type 'Iris<{ camera: PermissionDefinition; photos: PermissionDefinition; }, unknown>'.
+      Type '{ location: PermissionDefinition; }' is missing the following properties from type '{ camera: PermissionDefinition; photos: PermissionDefinition; }': camera, photos
+  a tree needs an Iris
+    TS2741 Property 'iris' is missing in type '{}' but required in type '{ iris: Iris<{ camera: PermissionDefinition; photos: PermissionDefinition; }, unknown>; }'.

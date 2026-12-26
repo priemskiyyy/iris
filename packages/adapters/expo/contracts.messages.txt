@@ -1,0 +1,33 @@
+src/expo.contracts.ts
+  photos are declared, and this adapter was given none
+    TS2375 Type 'Adapter<"camera", { camera: { getCameraPermissionsAsync: () => Promise<PermissionResponse>; requestCamer ... ]>; }; }>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'photos' is missing in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<An ...  camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Answer<"camera">>; }; photos: Source<"photos">; }'.
+  nobody knows whether the module for the camera is there
+    TS2375 Type 'Adapter<"photos", { camera?: { getCameraPermissionsAsync: () => Promise<PermissionResponse>; requestCame ... dex"); }>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property 'camera' is missing in type '{ photos: Source<"photos">; }' but required in type '{ camera: { read: () => Promise<Answer<"camera">>; ask: () => Promise<Answer<"camera">>; }; photos: Source<"photos">; }'.
+  a typo in the name of a kind would silently do nothing
+    TS2322 Type 'typeof import("expo-media-library/build/index")' is not assignable to type 'typeof import("expo-media-library/build/index") & "Expo has no module for \"foto\". Add it with custom() from @priemskiyyy/iris."'.
+      Type 'typeof import("expo-media-library/build/index")' is not assignable to type '"Expo has no module for \"foto\". Add it with custom() from @priemskiyyy/iris."'.
+  Expo has no module for bluetooth
+    TS2353 Object literal may only specify known properties, and 'bluetooth' does not exist in type 'Partial<ExpoModules> & Unknown<Partial<ExpoModules>>'.
+  the namespace of expo-camera has no such functions, its Camera has
+    TS2739 Type 'typeof import("expo-camera/build/index")' is missing the following properties from type '{ getCameraPermissionsAsync: Ask; requestCameraPermissionsAsync: Ask; }': getCameraPermissionsAsync, requestCameraPermissionsAsync
+  the wrong module
+    TS2739 Type 'typeof import("expo-calendar/build/index")' is missing the following properties from type '{ getPermissi ... equestPermissionsAsync: Ask; Contact: { presentAccessPicker: () => Promise<unknown>; }; }': getPermissionsAsync, Contact
+  somebody has to open Settings
+    TS2345 Argument of type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.PermissionResponse>; reque ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+      Property 'linking' is missing in type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.Permi ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+  somebody has to say when the person comes back
+    TS2345 Argument of type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.PermissionResponse>; reque ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+      Property 'appState' is missing in type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.Perm ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+  without it Iris would take a prompt that somebody closed on Android for a block
+    TS2345 Argument of type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.PermissionResponse>; reque ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+      Property 'platform' is missing in type '{ sdk: { camera: { getCameraPermissionsAsync: () => Promise<Audio.Perm ... ; scanFromURLAsync: (url: string, barcodeTypes?: BarcodeType[] | undefined) => Promise<BarcodeScanningResult[]>; }; }>'.
+src/withIris.contracts.ts
+  a permission without a reason leaves the prompt empty
+    TS2741 Property 'reason' is missing in type '{}' but required in type 'PermissionDefinition'.
+  somebody has to say what the app declares
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'WithIrisOptions'.
+      Property 'permissions' is missing in type '{}' but required in type 'WithIrisOptions'.
+  a name that is misspelled is not in a config
+    TS2353 Object literal may only specify known properties, and 'nome' does not exist in type 'ExpoConfigLike'.
