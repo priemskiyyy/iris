@@ -1,0 +1,142 @@
+name: check
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.18.0", "24"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The same command as on every machine, so that a green check here and there mean the same.
+      - name: All checks
+        run: pnpm check
+
+      # The files that publish.yml publishes.
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == '24'
+        with:
+          name: release
+          path: .artifacts/release/
+          # The folder begins with a dot.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  # Every order of events up to six long, on four kinds of phone.
+  orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Every order of events
+        run: pnpm test:orders
+
+  # Tear runs under Bun, which the Node jobs do not have.
+  tear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Races that a model finds
+        run: pnpm test:tear
+
+  mutants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Mistakes that the tests have to notice
+        run: pnpm test:mutants
+
+  browser:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            script: test:browser
+          - browser: firefox
+            script: test:firefox
+          - browser: webkit
+            script: test:webkit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+
+      # The page runs what the packages ship.
+      - name: Build
+        run: pnpm build
+
+      - name: A page in it
+        run: pnpm ${{ matrix.script }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-results-${{ matrix.browser }}
+          path: .artifacts/browser-results
+          include-hidden-files: true
+          retention-days: 7
