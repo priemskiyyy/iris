@@ -1,0 +1,30 @@
+name: nightly
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+jobs:
+  # Four million orders take minutes, which is too long for every push.
+  orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Every order of events, one longer
+        run: pnpm test:orders
+        env:
+          IRIS_DEPTH: "7"
