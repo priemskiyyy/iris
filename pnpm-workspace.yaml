@@ -1,0 +1,20 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - tools/*
+  - tests/*
+  - examples/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+# pnpm changes this one when CI is set, and then installs again in the middle of a check.
+enableGlobalVirtualStore: false
+
+allowBuilds:
+  esbuild: true
+
+# VitePress 1 asks for Vite 5, and its known holes are only fixed in 6. The docs build with 6 too.
+overrides:
+  vitepress>vite: 6.4.6
