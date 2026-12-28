@@ -2,7 +2,7 @@
 
 Devtools for [Iris](https://github.com/priemskiyyy/iris): every state of a permission on your phone without deleting the app, the reason for the one it has, and all states of a screen on one page.
 
-> Not published yet, and not seen on a real device. Metro bundles the panel for iOS and Android, and it was used in Chrome. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Not seen on a real device. Metro bundles the panel for iOS and Android, and it was used in Chrome. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ## A phone that says what you want
 

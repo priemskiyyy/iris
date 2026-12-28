@@ -2,7 +2,7 @@
 
 The core of [Iris](https://github.com/priemskiyyy/iris): device permissions as one typed, reactive state. It depends on nothing and imports no SDK.
 
-> Not published yet, and not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ```ts
 import { Iris, permission } from "@priemskiyyy/iris";

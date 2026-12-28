@@ -2,7 +2,7 @@
 
 Checks from a test that the native projects name what your app declares with [Iris](https://github.com/priemskiyyy/iris). A forgotten line in `Info.plist` ends the app at the first prompt, and one in the Android manifest refuses without a prompt.
 
-> Not published yet, and tried only on the project template of React Native 0.89. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Tried only on the project template of React Native 0.89. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ```ts
 import { permission } from "@priemskiyyy/iris";

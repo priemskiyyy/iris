@@ -2,7 +2,7 @@
 
 The web adapter of [Iris](https://github.com/priemskiyyy/iris): camera, microphone and location. Every other kind is `unavailable` there, so one screen serves the web and the phone.
 
-> Not published yet, and seen in Chrome, in Firefox and in WebKit, the engine of Safari. Not in Safari itself. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Seen in Chrome, in Firefox and in WebKit, the engine of Safari. Not in Safari itself. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ```ts
 import { Iris, permission } from "@priemskiyyy/iris";

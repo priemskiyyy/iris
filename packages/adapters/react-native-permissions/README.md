@@ -2,7 +2,7 @@
 
 The adapter of [Iris](https://github.com/priemskiyyy/iris) for [react-native-permissions](https://github.com/zoontek/react-native-permissions): all fourteen kinds over one SDK that you pass in. Its types are checked against version 5.7.1.
 
-> Not published yet, and not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ```ts
 import { Iris, permission } from "@priemskiyyy/iris";

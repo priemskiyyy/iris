@@ -5,9 +5,7 @@ description: "Declare what the app needs, set Iris up once for each platform, an
 
 # Getting started
 
-::: warning Not published yet
-These commands work from the first release on. [What was checked](./verification.md) says what you can rely on.
-:::
+[What was checked](./verification.md) says what you can rely on.
 
 ## Install
 

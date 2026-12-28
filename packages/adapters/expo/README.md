@@ -2,7 +2,7 @@
 
 The Expo adapter of [Iris](https://github.com/priemskiyyy/iris), over the Expo modules you pass in. It imports none of them, and it has the kinds that you pass a module for. Its types are checked against Expo SDK 58.
 
-> Not published yet, and not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
+> Not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 
 ```ts
 import { Iris, permission } from "@priemskiyyy/iris";

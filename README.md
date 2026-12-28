@@ -2,7 +2,7 @@
 
 **Device permissions as one typed, reactive state, on phones and on the web.** Camera, microphone, location, photos and ten more. Iris says what is true, offers only what is possible, and never prompts by itself.
 
-> Not published yet. Everything on this page runs, against fake SDKs, in Chrome, Firefox and WebKit, the engine of Safari, and on Android in an emulator. **Nobody has seen it on a real phone, on iOS or in Safari itself.** [What was checked, and what was not](docs/verification.md).
+> Everything on this page runs, against fake SDKs, in Chrome, Firefox and WebKit, the engine of Safari, and on Android in an emulator. **Nobody has seen it on a real phone, on iOS or in Safari itself.** [What was checked, and what was not](docs/verification.md).
 
 **You may not need a permission at all.** Picking a photo or a contact needs none, on any platform. `photos` and `contacts` are for reading the library.
 
