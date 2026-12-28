@@ -1,6 +1,6 @@
 # The app for a real phone
 
-It has every permission that Iris knows, over Expo and over react-native-permissions, and it writes down what the SDK answered and how long that took. It ran on Android 10, 12, 13, 14 and 16 in an emulator. **Nobody has run it on a real phone or on iOS yet.** Metro bundles it and Hermes compiles it in `pnpm check`.
+It has every permission that Iris knows, over Expo and over react-native-permissions, and it writes down what the SDK answered and how long that took. It ran on Android 10, 12, 13, 14 and 16 in an emulator, and [on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15)](../../docs/verification.md#what-was-seen). Metro bundles it and Hermes compiles it in `pnpm check`.
 
 ```sh
 pnpm install
