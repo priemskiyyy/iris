@@ -6,7 +6,7 @@
 
 **You may not need a permission at all.** Picking a photo or a contact needs none, on any platform. `photos` and `contacts` are for reading the library.
 
-Once it is published:
+Install it:
 
 ```sh
 # The web
