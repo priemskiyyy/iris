@@ -7,8 +7,8 @@ description: "Device permissions as one typed, reactive state, on phones and on 
 
 **Device permissions as one typed, reactive state, on phones and on the web.** Iris says what is true, offers only what is possible, and never prompts by itself.
 
-::: warning Not seen on a real phone
-Everything here runs against fake SDKs, in Chrome, Firefox and WebKit, the engine of Safari, and on Android in an emulator. Nobody has seen it on a real phone, on iOS or in Safari itself. [What was checked](./verification.md) says more.
+::: warning Not seen in Safari itself
+Everything here runs against fake SDKs, in Chrome, Firefox and WebKit, the engine of Safari, on Android in an emulator, and once by hand on an iPhone and an Android phone. [What was checked](./verification.md) says more.
 :::
 
 ::: tip You may not need a permission at all

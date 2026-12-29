@@ -1,6 +1,6 @@
 # Changelog
 
-Every package has the same version. Nobody has seen it on a real phone, on iOS or in Safari itself. On Android it ran in an emulator. [What was checked](docs/verification.md).
+Every package has the same version. It ran on Android in an emulator, and once by hand on an iPhone and an Android phone. Nobody has seen it in Safari itself. [What was checked](docs/verification.md).
 
 ## @priemskiyyy/iris 0.1.0 - 2026-12-28
 
