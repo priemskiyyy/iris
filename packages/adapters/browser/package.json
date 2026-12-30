@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser adapter for Iris: camera, microphone and location, with what the Permissions API admits and what it hides.",
   "type": "module",
   "license": "MIT",

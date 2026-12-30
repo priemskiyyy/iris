@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-expo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Expo adapter for Iris, over the Expo modules you pass in, and a config plugin that writes the native lines.",
   "type": "module",
   "license": "MIT",

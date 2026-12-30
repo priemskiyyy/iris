@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to connect an SDK to Iris without lying about what the SDK knows: how to read without a prompt, when an answer is proven, and how to test the adapter over a fake."
   type: core
   library: "@priemskiyyy/iris"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/Adapter.ts
   - src/types/Source.ts

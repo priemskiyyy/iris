@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to put a simulator in front of the real adapter, answer prompts from the panel, draw all states of a screen, and find out why a permission is blocked."
   type: core
   library: "@priemskiyyy/iris-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/createSimulator.ts
   - src/utils/explain.ts
