@@ -1,4 +1,4 @@
-// Typechecked, never run: the real modules of Expo SDK 58 go in as they are.
+// Typechecked, never run: the real modules of Expo SDK 58 go in as they are, and those of 57 with `tsconfig.expo-57.json`.
 import * as Audio from "expo-audio";
 import * as Calendar from "expo-calendar";
 import * as CameraModule from "expo-camera";
