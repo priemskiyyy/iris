@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Device permissions as one typed, reactive state, on phones and on the web. It offers only what is possible, and never prompts by itself.",
   "type": "module",
   "license": "MIT",

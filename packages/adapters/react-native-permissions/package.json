@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-react-native-permissions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "react-native-permissions adapter for Iris: all fourteen kinds over one SDK that you pass in.",
   "type": "module",
   "license": "MIT",

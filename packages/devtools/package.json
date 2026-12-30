@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Devtools for Iris: every state of a permission on your phone without deleting the app, why it says what it says, and all states of a screen on one page.",
   "type": "module",
   "license": "MIT",

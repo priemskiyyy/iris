@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to declare a permission once with its reason, draw every state that it can have, ask only where asking can help, and test the screen with a phone and a person who answers."
   type: core
   library: "@priemskiyyy/iris"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/Permission.ts
   - src/types/Group.ts

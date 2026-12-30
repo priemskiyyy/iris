@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React hooks for Iris: a permission as a typed union, on phones and on the web.",
   "type": "module",
   "license": "MIT",

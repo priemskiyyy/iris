@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/iris-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks from a test that Info.plist, the Podfile and the Android manifest name what your app declares with Iris.",
   "type": "module",
   "license": "MIT",
