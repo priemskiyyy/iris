@@ -118,7 +118,7 @@ setup_permissions([
 
 ### With Expo
 
-`withIris` writes the lines, so nobody has to. The reason on your screen is then the reason in the prompt. It works with Expo SDK 58.
+`withIris` writes the lines, so nobody has to. The reason on your screen is then the reason in the prompt. It works with Expo SDK 57 and 58.
 
 ```ts
 // src/permissions.ts

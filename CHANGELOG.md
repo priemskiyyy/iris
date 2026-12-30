@@ -2,6 +2,10 @@
 
 Every package has the same version. It ran on Android in an emulator, and once by hand on an iPhone and an Android phone. Nobody has seen it in Safari itself. [What was checked](docs/verification.md).
 
+## @priemskiyyy/iris-expo - Unreleased
+
+- It takes the modules of Expo SDK 57 too, beside those of 58. Nothing else changes.
+
 ## @priemskiyyy/iris 0.1.0 - 2026-12-28
 
 - `Iris`, `permission()`, `custom()` and `getNativeConfig()`. One prompt at a time, groups, `ensure()`, and the reason for every state in `diagnostics`.
