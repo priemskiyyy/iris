@@ -1,6 +1,6 @@
 # @priemskiyyy/iris-expo
 
-The Expo adapter of [Iris](https://github.com/priemskiyyy/iris), over the Expo modules you pass in. It imports none of them, and it has the kinds that you pass a module for. Its types are checked against Expo SDK 58.
+The Expo adapter of [Iris](https://github.com/priemskiyyy/iris), over the Expo modules you pass in. It imports none of them, and it has the kinds that you pass a module for. It takes the modules of Expo SDK 57 and 58, and its types are checked against both.
 
 > Not seen on a real device. [What was checked](https://github.com/priemskiyyy/iris/blob/main/docs/verification.md).
 

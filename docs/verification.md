@@ -93,7 +93,7 @@ Many of the lines for Android were seen in an emulator already, and [the last ta
 
 ## iOS: what was read, not seen
 
-On 2026-12-25 every kind was compared with the iOS code of react-native-permissions 5.7.1 and of the Expo modules of SDK 58. That says what the SDKs ask Apple for and what they make of the answer. It does not say what an iPhone does.
+On 2026-12-25 every kind was compared with the iOS code of react-native-permissions 5.7.1 and of the Expo modules of SDK 58. That says what the SDKs ask Apple for and what they make of the answer. It does not say what an iPhone does. On 2026-12-30 the modules of SDK 57 were compared with those of 58, for iOS and for Android: they ask for the same, and answer the same in every field that Iris reads.
 
 | Read                                                                                                                                                                                           | What Iris does                                                                                          |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -101,7 +101,7 @@ On 2026-12-25 every kind was compared with the iOS code of react-native-permissi
 | Expo learns that its prompt for the background location is open because the app stops being in front, and gives up after 1.5 seconds. react-native-permissions waits until the app is in front | With Expo, Iris waits here too                                                                          |
 | Expo does not wait until the picker for photos is closed. react-native-permissions does                                                                                                        | Nothing helps from outside, so [the page about adapters](./adapters.md#what-each-platform-does) says it |
 | Expo has one word for a no and for what parents or a company forbid. react-native-permissions calls the second one unavailable                                                                 | Each says what its SDK says                                                                             |
-| `expo-camera`, `expo-location` and `expo-tracking-transparency` end the app when `Info.plist` lacks the line, already when they are read                                                       | `withIris` writes the lines, and `iris-check` finds a missing one                                       |
+| `expo-camera`, `expo-location` and `expo-tracking-transparency` end the app when `Info.plist` lacks the line, already when they are read. In SDK 57 `expo-sensors` does too                    | `withIris` writes the lines, and `iris-check` finds a missing one                                       |
 
 ## What was seen
 
