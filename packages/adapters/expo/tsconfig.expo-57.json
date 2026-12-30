@@ -1,0 +1,19 @@
+// The same contracts, over the modules of Expo SDK 57.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "src/*": ["./src/*"],
+      "expo-audio": ["../../../node_modules/expo-audio-57"],
+      "expo-calendar": ["../../../node_modules/expo-calendar-57"],
+      "expo-camera": ["../../../node_modules/expo-camera-57"],
+      "expo-contacts": ["../../../node_modules/expo-contacts-57"],
+      "expo-location": ["../../../node_modules/expo-location-57"],
+      "expo-media-library": ["../../../node_modules/expo-media-library-57"],
+      "expo-sensors": ["../../../node_modules/expo-sensors-57"],
+      "expo-tracking-transparency": [
+        "../../../node_modules/expo-tracking-transparency-57"
+      ]
+    }
+  }
+}
